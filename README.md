@@ -62,5 +62,10 @@ docker compose up --build
 ## 💡 Key concepts demonstrated
 `Microservices` · `API Gateway` · `BFF pattern` · `Saga (choreography)` · `Event-driven messaging` · `Atomic stock reservation` · `Horizontal scaling + load balancing` · `Distributed caching` · `Centralized logging` · `Docker Compose`
 
+## 💡 What I learned
+- A checkout that spans several services has no single database transaction to rely on. The Saga replaces it with events and a rollback path (`inventory.rejected` → order Cancelled).
+- An atomic Redis `DECR` is what stops two buyers from taking the last ticket at the same moment. A read-then-write check would not.
+- With at-least-once delivery, manual ack/nack decides what happens to a message when a consumer fails halfway, so every consumer has to be designed for that case.
+
 ---
 👩‍💻 Built by **Leah Levovitz** · [GitHub](https://github.com/leahlevovitz)
